@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URUA Exposure Management — Circular Economy Infrastructure · South Africa</title>
+<meta name="description" content="URUA is the settlement layer for South Africa's circular economy. We formalize waste pickers, verify material recovery, and generate blockchain-backed EPR compliance data — all from a single recovery event.">
+<meta name="keywords" content="waste management blockchain South Africa, EPR compliance platform, circular economy infrastructure, ICBRC token, recycling North West, buy-back centre Mahikeng, waste picker income">
+<meta name="author" content="URUA Exposure Management (Pty) Ltd">
+<meta property="og:title" content="URUA Exposure — The Settlement Layer for Circular Economy">
+<meta property="og:description" content="One waste recovery event. Six simultaneous economic outcomes. Verified. Instant. Immutable.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://urua.co.za">
+<meta property="og:image" content="https://urua.co.za/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="URUA Exposure — Circular Economy Infrastructure">
+<meta name="twitter:description" content="Blockchain-verified waste recovery. Instant picker payments. Automated EPR compliance.">
+<link rel="canonical" href="https://urua.co.za">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"URUA Exposure Management","url":"https://urua.co.za","description":"Blockchain-integrated circular economy infrastructure","address":{"@type":"PostalAddress","addressLocality":"Mahikeng","addressRegion":"North West","addressCountry":"ZA"},"founder":{"@type":"Person","name":"URUA EIN SOPH"},"sameAs":["https://linkedin.com/company/urua-exposure"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080A0E;--off-black:#0D1117;--bg2:#131920;--bg3:#1A2330;--surface:#1F2D3D;
+  --green:#00C97A;--green2:#00A362;--green3:#007A4A;--green-dim:rgba(0,201,122,.1);--green-glow:rgba(0,201,122,.2);
+  --gold:#C8A84B;--gold2:#A88830;--gold-dim:rgba(200,168,75,.12);
+  --text:#E8F0F8;--text2:#8B9CB0;--text3:#4A5568;
+  --border:rgba(255,255,255,.07);--border2:rgba(0,201,122,.25);
+  --mono:'DM Mono',monospace;--display:'Fraunces',serif;--body:'DM Sans',sans-serif;
+  --r:12px;--r2:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--black);color:var(--text);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--body)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--off-black)}
+::-webkit-scrollbar-thumb{background:var(--green3);border-radius:3px}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+
+/* ── TYPOGRAPHY ── */
+.display{font-family:var(--display);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.display-italic{font-family:var(--display);font-style:italic;font-weight:400}
+.mono{font-family:var(--mono)}
+
+/* ── LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0}
+@media(max-width:768px){.section{padding:64px 0}.container{padding:0 16px}}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:40px;font-size:14px;font-weight:600;transition:all .2s;border:none;line-height:1}
+.btn-primary{background:var(--green);color:#000}
+.btn-primary:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 8px 24px var(--green-glow)}
+.btn-outline{border:1.5px solid var(--green);color:var(--green);background:transparent}
+.btn-outline:hover{background:var(--green-dim)}
+.btn-ghost{border:1.5px solid var(--border);color:var(--text2);background:transparent}
+.btn-ghost:hover{border-color:var(--text2);color:var(--text)}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-lg{padding:16px 32px;font-size:16px}
+.btn-sm{padding:8px 16px;font-size:12px}
+.arrow{display:inline-block;transition:transform .2s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:500;padding:4px 10px;border-radius:20px;letter-spacing:.05em}
+.badge-green{background:rgba(0,201,122,.15);color:var(--green);border:1px solid rgba(0,201,122,.3)}
+.badge-gold{background:rgba(200,168,75,.15);color:var(--gold);border:1px solid rgba(200,168,75,.3)}
+.badge-red{background:rgba(239,68,68,.15);color:#F87171;border:1px solid rgba(239,68,68,.3)}
+.badge-blue{background:rgba(59,130,246,.15);color:#93C5FD;border:1px solid rgba(59,130,246,.3)}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;width:100%;z-index:500;transition:all .3s;padding:18px 0}
+.navbar.scrolled{background:rgba(8,10,14,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{font-family:var(--display);font-size:24px;font-weight:900;color:var(--text);letter-spacing:-.03em}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{font-size:13px;font-weight:500;color:var(--text2);transition:color .15s}
+.nav-link:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* MOBILE NAV OVERLAY */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:490;background:var(--off-black);flex-direction:column;padding:100px 24px 40px;opacity:0;transform:translateY(-10px);transition:all .3s;pointer-events:none}
+.mobile-nav.open{opacity:1;transform:translateY(0);pointer-events:all}
+.mobile-audience{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:32px}
+.audience-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;transition:all .2s;cursor:pointer}
+.audience-card:hover{border-color:var(--green);background:var(--green-dim)}
+.audience-icon{font-size:24px;margin-bottom:8px}
+.audience-label{font-size:12px;font-weight:600;color:var(--text)}
+.audience-sub{font-size:10px;color:var(--text2);margin-top:2px}
+.mobile-links{display:flex;flex-direction:column;gap:4px;margin-bottom:24px}
+.mobile-link{font-size:16px;font-weight:500;color:var(--text2);padding:10px 0;border-bottom:1px solid var(--border);transition:color .15s}
+.mobile-link:hover{color:var(--text)}
+
+@media(max-width:768px){.nav-links,.nav-actions .btn-outline{display:none}.hamburger{display:flex}.mobile-nav{display:flex}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.4}
+.hero-glow{position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(0,201,122,.07) 0%,transparent 65%)}
+.hero-glow2{position:absolute;bottom:-100px;left:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,168,75,.05) 0%,transparent 65%)}
+.hero-content{position:relative;z-index:2;max-width:880px}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--green)}
+.hero h1{font-family:var(--display);font-size:clamp(44px,7vw,88px);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:28px;color:var(--text)}
+.hero h1 .italic{font-style:italic;color:var(--green);font-weight:400}
+.hero-sub{font-size:18px;color:var(--text2);max-width:560px;line-height:1.6;margin-bottom:40px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:64px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;max-width:700px}
+.hero-stat{background:var(--off-black);padding:20px 24px;position:relative}
+.hero-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity .3s}
+.hero-stat:hover::before{opacity:1}
+.stat-num{font-family:var(--display);font-size:32px;font-weight:900;color:var(--green);line-height:1}
+.stat-num .currency{font-size:20px;vertical-align:super}
+.stat-label{font-size:11px;color:var(--text2);margin-top:4px;font-family:var(--mono)}
+.stat-verify{font-size:9px;color:var(--green);font-family:var(--mono);margin-top:3px}
+
+/* LIVE TOKEN WIDGET */
+.token-widget{display:flex;align-items:center;gap:16px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:12px 16px;max-width:400px;margin-top:20px}
+.token-icon{width:36px;height:36px;border-radius:50%;background:var(--green-dim);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.token-data{display:flex;gap:20px;flex:1}
+.token-item label{font-size:9px;color:var(--text3);display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.token-item .value{font-size:14px;font-weight:600;font-family:var(--mono);color:var(--text)}
+.token-live{font-size:9px;color:var(--green);font-family:var(--mono);display:flex;align-items:center;gap:4px}
+
+/* ── LANDFILL COUNTER ── */
+.enemy-section{background:var(--off-black);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 0}
+.enemy-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.enemy-counter-wrap{text-align:center}
+.counter-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px}
+.enemy-count{font-family:var(--display);font-size:clamp(48px,8vw,80px);font-weight:900;color:#EF4444;line-height:1;margin-bottom:8px}
+.counter-sub{font-size:12px;color:var(--text2);font-family:var(--mono)}
+.enemy-text h2{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:900;margin-bottom:16px;letter-spacing:-.03em}
+.enemy-text p{color:var(--text2);font-size:15px;line-height:1.7;margin-bottom:12px}
+.enemy-text strong{color:var(--text)}
+.enemy-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:24px}
+.enemy-stat-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center}
+.enemy-stat-item .num{font-family:var(--display);font-size:24px;font-weight:900;color:#EF4444}
+.enemy-stat-item .lbl{font-size:10px;color:var(--text2);margin-top:3px;font-family:var(--mono)}
+@media(max-width:768px){.enemy-inner{grid-template-columns:1fr}.enemy-stats{grid-template-columns:1fr 1fr 1fr}}
+
+/* ── SYSTEM / FLOW ── */
+.system-section{background:var(--black)}
+.system-header{text-align:center;margin-bottom:60px}
+.system-header .eyebrow{font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px}
+.section-title{font-family:var(--display);font-size:clamp(32px,4vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.section-title .italic{font-style:italic;color:var(--green);font-weight:400}
+.layer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:60px}
+.layer-card{background:var(--off-black);padding:28px 24px;position:relative;overflow:hidden;transition:background .2s}
+.layer-card:hover{background:var(--bg2)}
+.layer-num{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:16px}
+.layer-icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--green-dim);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.layer-title{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:10px;letter-spacing:-.02em}
+.layer-body{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ATOMIC EVENT DEMO */
+.atomic-demo{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:40px;margin-bottom:60px}
+.atomic-header{text-align:center;margin-bottom:32px}
+.atomic-header h3{font-family:var(--display);font-size:28px;font-weight:900;letter-spacing:-.03em;margin-bottom:8px}
+.atomic-header p{color:var(--text2);font-size:14px}
+.atomic-trigger{display:flex;justify-content:center;margin-bottom:32px}
+.trigger-input{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;background:var(--off-black);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px}
+.trigger-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.trigger-row label{color:var(--text2);font-family:var(--mono);font-size:11px}
+.trigger-row select,.trigger-row input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:6px;font-family:var(--mono);font-size:12px}
+.flow-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.flow-node{background:var(--off-black);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;transition:all .4s;position:relative;overflow:hidden}
+.flow-node.active{background:rgba(0,201,122,.08);border-color:var(--green)}
+.flow-node.active::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)}
+.node-icon{font-size:20px;margin-bottom:8px}
+.node-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.node-value{font-family:var(--mono);font-size:13px;color:var(--green);font-weight:500;min-height:20px;transition:all .3s}
+.node-sub{font-size:10px;color:var(--text2);margin-top:3px}
+.node-time{font-size:9px;color:var(--text3);font-family:var(--mono);margin-top:6px}
+
+/* ── ECONOMICS ── */
+.economics-section{background:var(--off-black)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:40px}
+.rev-card{background:var(--off-black);padding:20px;transition:background .2s}
+.rev-card:hover{background:var(--bg2)}
+.rev-icon{font-size:20px;margin-bottom:10px}
+.rev-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.rev-value{font-family:var(--mono);font-size:15px;color:var(--green);font-weight:500}
+.rev-trend{font-size:10px;color:var(--green);font-family:var(--mono);margin-top:3px}
+.projection-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px}
+.proj-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.proj-title{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.proj-legend{display:flex;gap:16px}
+.proj-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.proj-legend-dot{width:10px;height:3px;border-radius:2px}
+.proj-bars{display:flex;align-items:flex-end;gap:6px;height:160px;padding:0 4px}
+.proj-bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.proj-bars-inner{display:flex;gap:3px;align-items:flex-end;width:100%}
+.proj-bar{border-radius:4px 4px 0 0;transition:height .8s cubic-bezier(.4,0,.2,1);cursor:pointer;position:relative}
+.proj-bar:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border2);padding:4px 8px;border-radius:6px;font-size:10px;color:var(--text);white-space:nowrap;font-family:var(--mono);pointer-events:none}
+.proj-bar-label{font-size:10px;color:var(--text2);font-family:var(--mono);text-align:center}
+
+/* ── NODE SCHEMATIC ── */
+.node-section{background:var(--black)}
+.node-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.node-schematic{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:24px;position:relative}
+.schematic-svg{width:100%;height:auto}
+.node-zone-detail{background:var(--off-black);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-top:10px;display:none}
+.node-zone-detail.show{display:block}
+.zone-detail-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.zone-detail-items{font-size:12px;color:var(--text2);line-height:1.7}
+.node-economics{display:flex;flex-direction:column;gap:12px}
+.econ-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px}
+.econ-title{font-size:11px;color:var(--text2);font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.econ-val{font-family:var(--display);font-size:28px;font-weight:900;color:var(--green)}
+.econ-sub{font-size:12px;color:var(--text2);margin-top:4px}
+.payback-bar{margin-top:10px}
+.payback-track{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:4px}
+.payback-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:3px;width:0;transition:width 1.2s ease}
+.payback-label{display:flex;justify-content:space-between;font-size:10px;color:var(--text2);font-family:var(--mono);margin-top:4px}
+@media(max-width:768px){.node-layout{grid-template-columns:1fr}}
+
+/* ── ROI CALCULATOR ── */
+.calc-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:32px;margin-top:16px}
+.calc-title{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:24px;letter-spacing:-.02em}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.calc-input-wrap{margin-bottom:16px}
+.calc-input-wrap label{font-size:11px;font-family:var(--mono);color:var(--text2);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.calc-range{width:100%;accent-color:var(--green)}
+.calc-range-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:3px}
+.calc-val-display{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--green);margin-top:6px}
+.calc-results{display:flex;flex-direction:column;gap:10px}
+.calc-result-item{background:var(--off-black);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.calc-result-label{font-size:10px;color:var(--text2);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.calc-result-value{font-family:var(--display);font-size:26px;font-weight:900;color:var(--green);margin-top:4px}
+.calc-result-sub{font-size:11px;color:var(--text2);margin-top:2px}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr}}
+
+/* ── COMPLIANCE TIMELINE ── */
+.compliance-section{background:var(--off-black)}
+.compliance-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,var(--green),rgba(0,201,122,.2))}
+.timeline-item{position:relative;margin-bottom:20px}
+.timeline-item::before{content:'';position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;border:2px solid var(--green);background:var(--black);transition:all .3s}
+.timeline-item.done::before{background:var(--green)}
+.timeline-item.active::before{background:var(--green-dim);box-shadow:0 0 10px var(--green-glow)}
+.timeline-item.pending::before{border-color:var(--text3);background:var(--off-black)}
+.timeline-label{font-size:10px;font-family:var(--mono);color:var(--text2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em}
+.timeline-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.timeline-sub{font-size:12px;color:var(--text2)}
+.compliance-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.compliance-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:20px}
+@media(max-width:768px){.compliance-layout{grid-template-columns:1fr}}
+
+/* ── TRUST / PICKERS ── */
+.trust-section{background:var(--black)}
+.picker-testimonial{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:32px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;margin-bottom:40px}
+.picker-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--green3),var(--green2));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:28px;font-weight:900;color:#000;flex-shrink:0;border:2px solid var(--border2)}
+.picker-quote{font-family:var(--display);font-size:18px;font-style:italic;font-weight:400;color:var(--text);line-height:1.5;margin-bottom:12px}
+.picker-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker-name{font-size:13px;font-weight:600;color:var(--text)}
+.picker-verified{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--green);font-family:var(--mono);background:var(--green-dim);padding:3px 8px;border-radius:10px;border:1px solid var(--border2)}
+.partner-strip{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px 28px;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.partner-label{font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:.15em}
+.partner-item{font-size:12px;font-weight:600;color:var(--text2);font-family:var(--mono);padding:6px 14px;border:1px solid var(--border);border-radius:6px}
+@media(max-width:600px){.picker-testimonial{grid-template-columns:1fr}}
+
+/* ── TEAM ── */
+.team-section{background:var(--off-black)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.team-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:24px;transition:border-color .2s}
+.team-card:hover{border-color:var(--border2)}
+.team-avatar{width:64px;height:64px;border-radius:14px;background:var(--green-dim);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24px;font-weight:900;color:var(--green);margin-bottom:16px}
+.team-name{font-size:16px;font-weight:600;color:var(--text);margin-bottom:3px}
+.team-role{font-size:12px;color:var(--green);font-family:var(--mono);margin-bottom:10px}
+.team-bio{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ── SA MAP ── */
+.map-section{background:var(--black)}
+.map-container{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.map-svg-container{width:100%;max-width:700px;margin:0 auto;padding:20px}
+.node-popup{position:absolute;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:12px 14px;font-size:12px;pointer-events:none;display:none;z-index:10;min-width:160px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.node-popup.show{display:block}
+.popup-name{font-weight:600;color:var(--text);margin-bottom:4px}
+.popup-stats{color:var(--text2);line-height:1.7}
+.popup-cta{margin-top:8px;font-size:10px;color:var(--green);font-family:var(--mono)}
+.map-legend{display:flex;gap:20px;justify-content:center;padding:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);font-family:var(--mono)}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+
+/* ── INVESTOR ── */
+.investor-section{background:var(--off-black)}
+.investor-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.moat-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.moat-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r)}
+.moat-icon{color:var(--green);font-size:16px;flex-shrink:0;margin-top:1px}
+.moat-text h5{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.moat-text p{font-size:12px;color:var(--text2)}
+.investor-form{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px}
+.form-title{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.form-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-group label{font-size:11px;font-family:var(--mono);color:var(--text2);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em}
+.form-group input,.form-group select{width:100%;background:var(--off-black);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;font-size:13px;transition:border-color .15s;font-family:var(--body)}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--green)}
+.form-group select{cursor:pointer}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-success{display:none;background:var(--green-dim);border:1px solid var(--border2);border-radius:var(--r);padding:14px;text-align:center;font-size:13px;color:var(--green)}
+@media(max-width:768px){.investor-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+/* ── NEWS ── */
+.news-section{background:var(--black)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.news-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .2s;cursor:pointer}
+.news-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.news-img{height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px;border-bottom:1px solid var(--border)}
+.news-content{padding:20px}
+.news-date{font-size:10px;font-family:var(--mono);color:var(--text2);margin-bottom:8px}
+.news-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.4}
+.news-excerpt{font-size:13px;color:var(--text2);line-height:1.6}
+.news-read{font-size:11px;color:var(--green);font-family:var(--mono);margin-top:12px;display:flex;align-items:center;gap:4px}
+
+/* ── CLOSING CTA ── */
+.closing-section{background:var(--off-black);border-top:1px solid var(--border)}
+.closing-inner{text-align:center;max-width:800px;margin:0 auto}
+.closing-inner h2{font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:20px}
+.closing-inner h2 .italic{font-style:italic;color:var(--green);font-weight:400}
+.closing-sub{font-size:16px;color:var(--gold);font-weight:500;margin-bottom:40px}
+.closing-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ── FOOTER ── */
+footer{background:var(--off-black);border-top:1px solid var(--border);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:48px}
+.footer-brand-name{font-family:var(--display);font-size:28px;font-weight:900;color:var(--text);letter-spacing:-.04em;margin-bottom:12px}
+.footer-brand-name span{color:var(--green)}
+.footer-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:20px;max-width:280px}
+.footer-social{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;color:var(--text2)}
+.social-btn:hover{border-color:var(--green);color:var(--green)}
+.footer-col h4{font-size:11px;font-family:var(--mono);color:var(--text2);text-transform:uppercase;letter-spacing:.15em;margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li a,.footer-links li span{font-size:13px;color:var(--text2);transition:color .15s;cursor:pointer}
+.footer-links li a:hover,.footer-links li span:hover{color:var(--text)}
+.footer-contact-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:13px;color:var(--text2)}
+.footer-contact-item .icon{font-size:14px;margin-top:1px;flex-shrink:0}
+.footer-newsletter{margin-top:14px;display:flex;gap:6px}
+.footer-newsletter input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:12px}
+.footer-newsletter input:focus{outline:none;border-color:var(--green)}
+.footer-newsletter button{background:var(--green);color:#000;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;transition:all .15s}
+.footer-newsletter button:hover{background:var(--green2)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--text3);font-family:var(--mono)}
+.footer-legal{display:flex;gap:16px}
+.footer-legal a{font-size:11px;color:var(--text3);font-family:var(--mono);transition:color .15s}
+.footer-legal a:hover{color:var(--text2)}
+.fsca-notice{font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:8px;line-height:1.5;padding:10px;background:var(--bg2);border-radius:6px;border:1px solid var(--border)}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+
+/* ── WHATSAPP ── */
+.wa-btn{position:fixed;bottom:24px;right:24px;z-index:450;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);transition:all .2s;animation:wa-pulse 3s infinite}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(37,211,102,.6)}
+.wa-btn svg{width:24px;height:24px;fill:#fff}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 16px rgba(37,211,102,.4)}50%{box-shadow:0 4px 24px rgba(37,211,102,.7)}}
+
+/* ── STICKY CTA BAR ── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:440;background:var(--off-black);border-top:1px solid var(--border);padding:10px 20px;display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(100%);transition:transform .3s}
+.sticky-bar.show{display:flex;transform:translateY(0)}
+.sticky-bar-text{font-size:12px;color:var(--text2)}
+.sticky-bar-text strong{color:var(--text)}
+.sticky-bar-actions{display:flex;gap:8px;flex-shrink:0}
+@media(max-width:480px){.sticky-bar{flex-direction:column;text-align:center}}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}
+.stagger-2{transition-delay:.2s}
+.stagger-3{transition-delay:.3s}
+.stagger-4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<header>
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">URUA<span>.</span></a>
+      <div class="nav-links" role="list">
+        <a href="#system" class="nav-link" role="listitem">System</a>
+        <a href="#operations" class="nav-link" role="listitem">Operations</a>
+        <a href="#compliance" class="nav-link" role="listitem">Compliance</a>
+        <a href="#investor" class="nav-link" role="listitem">Investors</a>
+        <a href="#map" class="nav-link" role="listitem">Expansion</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#investor" class="btn btn-outline btn-sm">Investor pack</a>
+        <a href="#picker" class="btn btn-primary btn-sm">Register as picker <span class="arrow">→</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <div class="mobile-audience" role="group" aria-label="Select your audience">
+    <div class="audience-card" onclick="navTo('#picker')">
+      <div class="audience-icon">♻️</div>
+      <div class="audience-label">I'm a Picker</div>
+      <div class="audience-sub">Register · Get paid</div>
+    </div>
+    <div class="audience-card" onclick="navTo('#operations')">
+      <div class="audience-icon">🏗️</div>
+      <div class="audience-label">I'm a Franchisee</div>
+      <div class="audience-sub">Own a node</div>
+    </div>
+    <div class="audience-card" onclick="navTo('#compliance')">
+      <div class="audience-icon">🏛️</div>
+      <div class="audience-label">Municipality</div>
+      <div class="audience-sub">SLA · Diversion data</div>
+    </div>
+    <div class="audience-card" onclick="navTo('#investor')">
+      <div class="audience-icon">📊</div>
+      <div class="audience-label">Investor</div>
+      <div class="audience-sub">Due diligence pack</div>
+    </div>
+  </div>
+  <div class="mobile-links">
+    <a href="#system" class="mobile-link" onclick="closeMobileNav()">The System</a>
+    <a href="#operations" class="mobile-link" onclick="closeMobileNav()">Node Operations</a>
+    <a href="#compliance" class="mobile-link" onclick="closeMobileNav()">Compliance</a>
+    <a href="#investor" class="mobile-link" onclick="closeMobileNav()">Investor Relations</a>
+    <a href="#map" class="mobile-link" onclick="closeMobileNav()">Expansion Map</a>
+    <a href="#news" class="mobile-link" onclick="closeMobileNav()">News & Updates</a>
+  </div>
+  <div style="display:flex;gap:10px;flex-direction:column">
+    <a href="#picker" class="btn btn-primary btn-lg" onclick="closeMobileNav()" style="justify-content:center">Register as picker →</a>
+    <a href="#investor" class="btn btn-outline btn-lg" onclick="closeMobileNav()" style="justify-content:center">Request investor pack</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<main>
+<section class="hero" id="home" aria-label="Hero section">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow" aria-hidden="true">
+        <div class="hero-eyebrow-line"></div>
+        <span class="badge badge-green"><span class="badge-dot"></span>Live · Mahikeng NW-001</span>
+      </div>
+      <h1 class="display">
+        Every kilogram recovered<br>is a financial transaction,<br>a <span class="italic">compliance certificate,</span><br>and an immutable record.
+      </h1>
+      <p class="hero-sub">URUA is the settlement layer for South Africa's circular economy — built on physical nodes, blockchain verification, and community trust.</p>
+      <div class="hero-cta">
+        <a href="#system" class="btn btn-primary btn-lg">See how it works <span class="arrow">→</span></a>
+        <a href="#investor" class="btn btn-outline btn-lg">Investor pack</a>
+        <a href="#operations" class="btn btn-ghost btn-lg">Franchise a node</a>
+      </div>
+
+      <div class="hero-stats" role="region" aria-label="Key performance metrics">
+        <div class="hero-stat fade-up">
+          <div class="stat-num" id="counter-tonnes">0</div>
+          <div class="stat-label">Tonnes recovered</div>
+          <div class="stat-verify">✓ blockchain-verified</div>
+        </div>
+        <div class="hero-stat fade-up stagger-1">
+          <div class="stat-num"><span class="currency">R</span><span id="counter-income">0</span></div>
+          <div class="stat-label">Picker income generated</div>
+          <div class="stat-verify">✓ on-chain settled</div>
+        </div>
+        <div class="hero-stat fade-up stagger-2">
+          <div class="stat-num" id="counter-co2">0</div>
+          <div class="stat-label">tCO₂ avoided</div>
+          <div class="stat-verify">✓ Verra methodology</div>
+        </div>
+        <div class="hero-stat fade-up stagger-3">
+          <div class="stat-num" id="counter-pickers">0</div>
+          <div class="stat-label">Active pickers</div>
+          <div class="stat-verify">✓ KYC verified</div>
+        </div>
+      </div>
+
+      <div class="token-widget fade-up stagger-4" role="region" aria-label="ICBRC token live stats">
+        <div class="token-icon" aria-hidden="true">⬡</div>
+        <div class="token-data">
+          <div class="token-item">
+            <label>Circulating</label>
+            <div class="value" id="token-supply">2.84M ICBRC</div>
+          </div>
+          <div class="token-item">
+            <label>Issued today</label>
+            <div class="value" id="token-today">—</div>
+          </div>
+          <div class="token-item">
+            <label>1 ICBRC</label>
+            <div class="value">= R 1.00</div>
+          </div>
+        </div>
+        <div class="token-live"><span class="badge-dot"></span>Live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENEMY / LANDFILL COUNTER ── -->
+<section class="enemy-section" aria-labelledby="enemy-heading">
+  <div class="container">
+    <div class="enemy-inner">
+      <div class="enemy-counter-wrap fade-up">
+        <div class="counter-label">Since you opened this page, South Africa has sent to landfill</div>
+        <div class="enemy-count" id="landfill-counter" aria-live="polite" aria-label="Tonnes sent to landfill since page load">0 t</div>
+        <div class="counter-sub">at 122 million tonnes per year · calculated in real time</div>
+        <div class="enemy-stats" style="margin-top:20px">
+          <div class="enemy-stat-item">
+            <div class="num">122M</div><div class="lbl">tonnes/year landfill</div>
+          </div>
+          <div class="enemy-stat-item">
+            <div class="num">10%</div><div class="lbl">recycling rate</div>
+          </div>
+          <div class="enemy-stat-item">
+            <div class="num">65k</div><div class="lbl">invisible workers</div>
+          </div>
+        </div>
+      </div>
+      <div class="enemy-text fade-up stagger-2">
+        <h2 id="enemy-heading" class="display">The system decided this was acceptable.</h2>
+        <p>Municipalities that cannot tell you in real time how many tonnes were diverted from landfill today. EPR compliance written on faith instead of proof. An entire recycling industry built on <strong>invisible labour</strong> — and the system was comfortable with that invisibility.</p>
+        <p>That invisibility was cheap. URUA was built to end it.</p>
+        <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="badge badge-red">122M tonnes / year landfilled</span>
+          <span class="badge badge-gold">65,000 pickers without financial identity</span>
+          <span class="badge badge-red">Zero real-time diversion data</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE SYSTEM ── -->
+<section class="system-section section" id="system" aria-labelledby="system-heading">
+  <div class="container">
+    <div class="system-header fade-up">
+      <div class="eyebrow">The Architecture</div>
+      <h2 id="system-heading" class="section-title">One network.<br><span class="italic">Four integrated layers.</span></h2>
+    </div>
+
+    <div class="layer-grid fade-up">
+      <div class="layer-card">
+        <div class="layer-num">01</div>
+        <div class="layer-icon-wrap" aria-hidden="true">🏗️</div>
+        <div class="layer-title display">Physical Layer</div>
+        <p class="layer-body">ICBRC collection nodes — standardised micro-infrastructure with digital scales, sorting zones, compaction, and picker service hubs. Each node is a data-generation engine.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">02</div>
+        <div class="layer-icon-wrap" aria-hidden="true">📊</div>
+        <div class="layer-title display">Digital Layer</div>
+        <p class="layer-body">Real-time dashboards for municipalities, EPR bodies, and operators. Identity registry, material tracking, ward-level diversion analytics, and automated compliance reporting.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">03</div>
+        <div class="layer-icon-wrap" aria-hidden="true">⬡</div>
+        <div class="layer-title display">Blockchain Settlement</div>
+        <p class="layer-body">ICBRC token engine on Celo. Oracle-validated minting — no admin key can create tokens. Cross-chain bridge to Base L2 for institutional settlement and carbon credit issuance.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">04</div>
+        <div class="layer-icon-wrap" aria-hidden="true">🤝</div>
+        <div class="layer-title display">Community Economics</div>
+        <p class="layer-body">Instant SMS payments to pickers via MTN MoMo / Capitec. Financial identity built from verified earnings history. Franchise network giving local entrepreneurs infrastructure ownership.</p>
+      </div>
+    </div>
+
+    <!-- ATOMIC EVENT DEMO -->
+    <div class="atomic-demo fade-up" role="region" aria-labelledby="atomic-heading">
+      <div class="atomic-header">
+        <div class="eyebrow" style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px">The Core Innovation</div>
+        <h3 id="atomic-heading">One act. Six simultaneous consequences. Zero humans in between.</h3>
+        <p>Configure a real recovery event below and simulate the cascade.</p>
+      </div>
+      <div class="atomic-trigger">
+        <div class="trigger-input" role="form" aria-label="Recovery event simulator">
+          <div class="trigger-row">
+            <label for="sim-material">Material</label>
+            <select id="sim-material" onchange="updatePreview()">
+              <option value="PET" data-rate="1.0" data-price="2.8">PET Plastic</option>
+              <option value="ALUMINIUM" data-rate="3.5" data-price="12">Aluminium</option>
+              <option value="CARDBOARD" data-rate="0.3" data-price="1.2">Cardboard</option>
+              <option value="GLASS" data-rate="0.15" data-price="0.8">Glass</option>
+              <option value="HDPE" data-rate="0.8" data-price="2.2">HDPE</option>
+              <option value="EWASTE" data-rate="2.0" data-price="8">E-Waste</option>
+            </select>
+          </div>
+          <div class="trigger-row">
+            <label for="sim-weight">Weight (kg)</label>
+            <input id="sim-weight" type="number" value="18" min="1" max="500" oninput="updatePreview()" style="width:70px">
+          </div>
+          <div class="trigger-row">
+            <label>Node</label>
+            <select style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:6px;font-family:var(--mono);font-size:12px">
+              <option>NW-001 Mahikeng</option>
+              <option>GP-002 Soweto</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-sm" id="sim-btn" onclick="simulateEvent()">▶ Simulate recovery event</button>
+        </div>
+      </div>
+      <div class="flow-nodes" id="flow-nodes" role="list" aria-label="Six simultaneous outcomes">
+        <div class="flow-node" id="fn1" role="listitem"><div class="node-icon" aria-hidden="true">💎</div><div class="node-title">ICBRC Minted</div><div class="node-value" id="fv1">—</div><div class="node-sub">Oracle-verified · picker wallet</div><div class="node-time" id="ft1"></div></div>
+        <div class="flow-node" id="fn2" role="listitem"><div class="node-icon" aria-hidden="true">💸</div><div class="node-title">ZAR Payment Sent</div><div class="node-value" id="fv2">—</div><div class="node-sub">MTN MoMo / Capitec</div><div class="node-time" id="ft2"></div></div>
+        <div class="flow-node" id="fn3" role="listitem"><div class="node-icon" aria-hidden="true">🏛️</div><div class="node-title">Municipal Dashboard</div><div class="node-value" id="fv3">—</div><div class="node-sub">Ward diversion updated</div><div class="node-time" id="ft3"></div></div>
+        <div class="flow-node" id="fn4" role="listitem"><div class="node-icon" aria-hidden="true">♻️</div><div class="node-title">EPR Record</div><div class="node-value" id="fv4">—</div><div class="node-sub">PETCO / POLYCO register</div><div class="node-time" id="ft4"></div></div>
+        <div class="flow-node" id="fn5" role="listitem"><div class="node-icon" aria-hidden="true">🌍</div><div class="node-title">CO₂ Tally</div><div class="node-value" id="fv5">—</div><div class="node-sub">Verra methodology</div><div class="node-time" id="ft5"></div></div>
+        <div class="flow-node" id="fn6" role="listitem"><div class="node-icon" aria-hidden="true">🔗</div><div class="node-title">Audit Log Anchored</div><div class="node-value" id="fv6">—</div><div class="node-sub">IPFS → Base L2 immutable</div><div class="node-time" id="ft6"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ECONOMICS ── -->
+<section class="economics-section section" id="revenue" aria-labelledby="revenue-heading">
+  <div class="container">
+    <div class="system-header fade-up">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">Revenue Architecture</div>
+      <h2 id="revenue-heading" class="section-title">Six <span class="italic">independent</span><br>revenue streams.</h2>
+    </div>
+    <div class="rev-grid fade-up" role="list" aria-label="Revenue streams">
+      <div class="rev-card" role="listitem"><div class="rev-icon" aria-hidden="true">📦</div><div class="rev-name">Material sales</div><div class="rev-value">R178k/mo</div><div class="rev-trend">↑ 8% MoM</div></div>
+      <div class="rev-card" role="listitem"><div class="rev-icon" aria-hidden="true">🏛️</div><div class="rev-name">Municipal SLAs</div><div class="rev-value">R412k/mo</div><div class="rev-trend">↑ 12% MoM</div></div>
+      <div class="rev-card" role="listitem"><div class="rev-icon" aria-hidden="true">📋</div><div class="rev-name">EPR compliance</div><div class="rev-value">R94k/mo</div><div class="rev-trend">↑ 21% MoM</div></div>
+      <div class="rev-card" role="listitem"><div class="rev-icon" aria-hidden="true">📊</div><div class="rev-name">Data subscriptions</div><div class="rev-value">R62k/mo</div><div class="rev-trend">↑ 45% MoM</div></div>
+      <div class="rev-card" role="listitem"><div class="rev-icon" aria-hidden="true">⚙️</div><div class="rev-name">Franchise fees</div><div class="rev-value">R150k setup</div><div class="rev-trend">2 active · 3 pipeline</div></div>
+      <div class="rev-card" role="listitem"><div class="rev-icon" aria-hidden="true">🌱</div><div class="rev-name">Carbon credits</div><div class="rev-value">Q4 2026</div><div class="rev-trend">Gold Standard filing</div></div>
+    </div>
+
+    <div class="projection-wrap fade-up" role="region" aria-label="5-year revenue projection">
+      <div class="proj-header">
+        <div class="proj-title display">5-Year network projection</div>
+        <div class="proj-legend" aria-label="Chart legend">
+          <div class="proj-legend-item"><div class="proj-legend-dot" style="background:var(--green)" aria-hidden="true"></div>Revenue (Rm)</div>
+          <div class="proj-legend-item"><div class="proj-legend-dot" style="background:var(--gold)" aria-hidden="true"></div>Net profit (Rm)</div>
+        </div>
+      </div>
+      <div class="proj-bars" id="proj-chart" role="img" aria-label="Bar chart showing revenue growing from R7.3M in Year 1 to R255M in Year 5, and net profit from R2.4M to R150M"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NODE OPERATIONS ── -->
+<section class="node-section section" id="operations" aria-labelledby="operations-heading">
+  <div class="container">
+    <div class="system-header fade-up">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">Node Operations</div>
+      <h2 id="operations-heading" class="section-title">Own <span class="italic">infrastructure.</span><br>Generate returns.</h2>
+    </div>
+    <div class="node-layout">
+      <div class="fade-up">
+        <div class="node-schematic">
+          <p style="font-size:11px;font-family:var(--mono);color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.1em">ICBRC Node Schematic — Click a zone for details</p>
+          <svg class="schematic-svg" viewBox="0 0 500 320" role="img" aria-label="ICBRC node schematic showing five zones: Intake, Sorting, Baling, Picker Services, and Admin">
+            <defs>
+              <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0L8 4L0 8" fill="none" stroke="rgba(0,201,122,.5)" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <!-- Background -->
+            <rect width="500" height="320" rx="8" fill="#1A2330"/>
+            <!-- Zone A: Intake -->
+            <rect x="10" y="10" width="140" height="120" rx="6" fill="rgba(0,201,122,.08)" stroke="rgba(0,201,122,.4)" stroke-width="1.5" class="zone-rect" data-zone="intake" style="cursor:pointer" role="button" tabindex="0" aria-label="Intake zone"/>
+            <text x="80" y="42" text-anchor="middle" fill="#00C97A" font-size="11" font-weight="700" font-family="DM Mono" pointer-events="none">A · INTAKE</text>
+            <text x="80" y="56" text-anchor="middle" fill="rgba(139,156,176,.7)" font-size="9" font-family="DM Mono" pointer-events="none">Buy-Back Area</text>
+            <text x="30" y="80" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">⚖ Digital scale</text>
+            <text x="30" y="96" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📱 ID scanner</text>
+            <text x="30" y="112" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">💳 Instant payout</text>
+            <!-- Zone B: Sorting -->
+            <rect x="160" y="10" width="140" height="120" rx="6" fill="rgba(59,130,246,.08)" stroke="rgba(59,130,246,.4)" stroke-width="1.5" class="zone-rect" data-zone="sorting" style="cursor:pointer" role="button" tabindex="0" aria-label="Sorting zone"/>
+            <text x="230" y="42" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="700" font-family="DM Mono" pointer-events="none">B · SORTING</text>
+            <text x="230" y="56" text-anchor="middle" fill="rgba(139,156,176,.7)" font-size="9" font-family="DM Mono" pointer-events="none">Processing Zone</text>
+            <text x="178" y="80" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">♻ 6 material streams</text>
+            <text x="178" y="96" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">🔍 Contamination check</text>
+            <text x="178" y="112" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📝 Quality grading</text>
+            <!-- Zone C: Baling -->
+            <rect x="310" y="10" width="180" height="120" rx="6" fill="rgba(200,168,75,.08)" stroke="rgba(200,168,75,.4)" stroke-width="1.5" class="zone-rect" data-zone="baling" style="cursor:pointer" role="button" tabindex="0" aria-label="Baling zone"/>
+            <text x="400" y="42" text-anchor="middle" fill="#C8A84B" font-size="11" font-weight="700" font-family="DM Mono" pointer-events="none">C · BALING</text>
+            <text x="400" y="56" text-anchor="middle" fill="rgba(139,156,176,.7)" font-size="9" font-family="DM Mono" pointer-events="none">Compaction &amp; Storage</text>
+            <text x="325" y="80" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">🏗 Hydraulic baler</text>
+            <text x="325" y="96" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📦 8 storage bays</text>
+            <text x="325" y="112" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">🔥 Fire suppression</text>
+            <!-- Flow arrows -->
+            <line x1="152" y1="66" x2="158" y2="66" stroke="rgba(0,201,122,.5)" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="302" y1="66" x2="308" y2="66" stroke="rgba(0,201,122,.5)" stroke-width="1.5" marker-end="url(#arr)"/>
+            <!-- Zone D: Picker Services -->
+            <rect x="10" y="145" width="230" height="115" rx="6" fill="rgba(168,85,247,.08)" stroke="rgba(168,85,247,.4)" stroke-width="1.5" class="zone-rect" data-zone="services" style="cursor:pointer" role="button" tabindex="0" aria-label="Picker services zone"/>
+            <text x="125" y="172" text-anchor="middle" fill="#C084FC" font-size="11" font-weight="700" font-family="DM Mono" pointer-events="none">D · PICKER SERVICES</text>
+            <text x="125" y="186" text-anchor="middle" fill="rgba(139,156,176,.7)" font-size="9" font-family="DM Mono" pointer-events="none">Financial Inclusion Hub</text>
+            <text x="28" y="208" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">👤 KYC registration desk</text>
+            <text x="28" y="222" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📚 Training area</text>
+            <text x="28" y="236" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">💰 Mobile money access</text>
+            <text x="28" y="250" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📱 ICBRC wallet support</text>
+            <!-- Zone E: Admin -->
+            <rect x="255" y="145" width="235" height="115" rx="6" fill="rgba(0,184,212,.08)" stroke="rgba(0,184,212,.4)" stroke-width="1.5" class="zone-rect" data-zone="admin" style="cursor:pointer" role="button" tabindex="0" aria-label="Admin and data zone"/>
+            <text x="372" y="172" text-anchor="middle" fill="#67E8F9" font-size="11" font-weight="700" font-family="DM Mono" pointer-events="none">E · ADMIN &amp; DATA</text>
+            <text x="372" y="186" text-anchor="middle" fill="rgba(139,156,176,.7)" font-size="9" font-family="DM Mono" pointer-events="none">Control &amp; Intelligence</text>
+            <text x="272" y="208" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">💻 SCADA dashboard</text>
+            <text x="272" y="222" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📡 Kafka event stream</text>
+            <text x="272" y="236" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">🔐 AWS KMS keys</text>
+            <text x="272" y="250" fill="rgba(139,156,176,.6)" font-size="8" font-family="DM Mono" pointer-events="none">📊 Live municipal reports</text>
+            <!-- Size label -->
+            <text x="250" y="308" text-anchor="middle" fill="rgba(139,156,176,.4)" font-size="9" font-family="DM Mono">1,200–2,000 m² · Total CAPEX: R1.26M</text>
+          </svg>
+          <div id="zone-detail" class="node-zone-detail">
+            <div class="zone-detail-title" id="zone-title"></div>
+            <div class="zone-detail-items" id="zone-items"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up stagger-2">
+        <div class="node-economics">
+          <div class="econ-card">
+            <div class="econ-title">CAPEX per node</div>
+            <div class="econ-val">R1.26M</div>
+            <div class="econ-sub">Baler · scales · KYC terminals · storage · IT hardware · working capital</div>
+          </div>
+          <div class="econ-card">
+            <div class="econ-title">Annual net profit (node)</div>
+            <div class="econ-val" style="color:var(--gold)">R4.28M</div>
+            <div class="econ-sub">After all operating costs · based on Mahikeng actuals</div>
+            <div class="payback-bar">
+              <div style="font-size:10px;color:var(--text2);font-family:var(--mono)">Payback period</div>
+              <div class="payback-track"><div class="payback-fill" id="payback-fill"></div></div>
+              <div class="payback-label"><span>0</span><span style="color:var(--green)">4–6 months</span><span>12m</span></div>
+            </div>
+          </div>
+          <div class="econ-card">
+            <div class="econ-title">Franchise operator net (est.)</div>
+            <div class="econ-val">R250–310k/mo</div>
+            <div class="econ-sub">After royalties and operating costs</div>
+          </div>
+
+          <!-- ROI CALCULATOR -->
+          <div class="calc-section" role="region" aria-labelledby="calc-heading">
+            <div class="calc-title display" id="calc-heading">Node ROI Calculator</div>
+            <div class="calc-grid">
+              <div>
+                <div class="calc-input-wrap">
+                  <label for="calc-invest">Investment amount</label>
+                  <input type="range" id="calc-invest" class="calc-range" min="150000" max="1260000" step="10000" value="1260000" oninput="calcROI()">
+                  <div class="calc-range-labels"><span>R150k</span><span>R1.26M</span></div>
+                  <div class="calc-val-display" id="calc-invest-val">R 1,260,000</div>
+                </div>
+                <div class="calc-input-wrap">
+                  <label for="calc-months">Operating months</label>
+                  <input type="range" id="calc-months" class="calc-range" min="1" max="60" step="1" value="12" oninput="calcROI()">
+                  <div class="calc-range-labels"><span>1 mo</span><span>60 mo</span></div>
+                  <div class="calc-val-display" id="calc-months-val">12 months</div>
+                </div>
+              </div>
+              <div class="calc-results">
+                <div class="calc-result-item">
+                  <div class="calc-result-label">Monthly net profit</div>
+                  <div class="calc-result-value" id="calc-profit">R 356,667</div>
+                  <div class="calc-result-sub">Based on Mahikeng actuals</div>
+                </div>
+                <div class="calc-result-item">
+                  <div class="calc-result-label">Payback period</div>
+                  <div class="calc-result-value" id="calc-payback" style="color:var(--gold)">3.5 months</div>
+                  <div class="calc-result-sub">From first month of operation</div>
+                </div>
+                <div class="calc-result-item">
+                  <div class="calc-result-label">Return over period</div>
+                  <div class="calc-result-value" id="calc-return" style="font-size:20px">R 4,280,000</div>
+                  <div class="calc-result-sub">Net of investment</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:16px">
+              <a href="#investor" class="btn btn-primary" style="width:100%;justify-content:center">Apply to franchise a node →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPLIANCE ── -->
+<section class="compliance-section section" id="compliance" aria-labelledby="compliance-heading">
+  <div class="container">
+    <div class="compliance-layout">
+      <div class="fade-up">
+        <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">Regulatory Posture</div>
+        <h2 id="compliance-heading" class="section-title" style="margin-bottom:16px">Licence to<br><span class="italic">operate.</span></h2>
+        <p class="compliance-desc">Every compliance milestone is a moat. Each certificate, approval, and alignment blocks competitors from entering URUA's regulatory position. This is not bureaucracy — it is infrastructure defensibility.</p>
+        <div class="compliance-badges" role="list" aria-label="Compliance badges">
+          <span class="badge badge-green" role="listitem">✓ CIPC Registered</span>
+          <span class="badge badge-green" role="listitem">✓ POPIA Compliant</span>
+          <span class="badge badge-gold" role="listitem">⏳ CASP Application</span>
+          <span class="badge badge-green" role="listitem">✓ Mahikeng MOU Signed</span>
+          <span class="badge badge-green" role="listitem">✓ DEA Aligned</span>
+          <span class="badge badge-gold" role="listitem">⏳ FSCA Sandbox Q3 2026</span>
+        </div>
+      </div>
+      <div class="fade-up stagger-2">
+        <div class="timeline" role="list" aria-label="Compliance timeline">
+          <div class="timeline-item done" role="listitem">
+            <div class="timeline-label">Complete ✓</div>
+            <div class="timeline-title">CIPC Company Registration</div>
+            <div class="timeline-sub">Arua Exposure Management (Pty) Ltd — registered and active</div>
+          </div>
+          <div class="timeline-item done" role="listitem">
+            <div class="timeline-label">Complete ✓</div>
+            <div class="timeline-title">POPIA Compliance Framework</div>
+            <div class="timeline-sub">PII vault architecture, Information Officer appointed, consent registry</div>
+          </div>
+          <div class="timeline-item done" role="listitem">
+            <div class="timeline-label">Complete ✓</div>
+            <div class="timeline-title">Mahikeng Local Municipality MOU</div>
+            <div class="timeline-sub">2026 pilot agreement signed — anchor municipal contract</div>
+          </div>
+          <div class="timeline-item done" role="listitem">
+            <div class="timeline-label">Complete ✓</div>
+            <div class="timeline-title">8 Buy-Back Centres Signed</div>
+            <div class="timeline-sub">North West Province supply chain locked in</div>
+          </div>
+          <div class="timeline-item active" role="listitem">
+            <div class="timeline-label">In Progress · 60%</div>
+            <div class="timeline-title">FSCA CASP Application</div>
+            <div class="timeline-sub">ICBRC utility token classification · whitepaper submitted · KI appointment pending</div>
+          </div>
+          <div class="timeline-item active" role="listitem">
+            <div class="timeline-label">In Review</div>
+            <div class="timeline-title">Banks Act Section 11 Opinion</div>
+            <div class="timeline-sub">Legal opinion: whether holding ZAR-linked value for pickers constitutes deposit-taking</div>
+          </div>
+          <div class="timeline-item pending" role="listitem">
+            <div class="timeline-label">Q3 2026</div>
+            <div class="timeline-title">FSCA Regulatory Sandbox</div>
+            <div class="timeline-sub">Engagement with sandbox for CASP licence acceleration</div>
+          </div>
+          <div class="timeline-item pending" role="listitem">
+            <div class="timeline-label">Q4 2026</div>
+            <div class="timeline-title">Verra / Gold Standard Registration</div>
+            <div class="timeline-sub">Carbon credit certification for material diversion methodology</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST / PICKERS ── -->
+<section class="trust-section section" id="picker" aria-labelledby="picker-heading">
+  <div class="container">
+    <div class="system-header fade-up">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">Community Impact</div>
+      <h2 id="picker-heading" class="section-title">The most <span class="italic">invisible work</span><br>in South Africa. Made bankable.</h2>
+    </div>
+
+    <div class="picker-testimonial fade-up" role="blockquote" aria-label="Picker testimonial">
+      <div class="picker-avatar" aria-hidden="true">TM</div>
+      <div>
+        <p class="picker-quote">"Before URUA, I waited three days to get paid and never knew if the weight was right. Now I drop my materials, my phone vibrates, and the money is there. Every time. Instantly. I have a record of everything I've earned."</p>
+        <div class="picker-meta">
+          <span class="picker-name">Thabo M.</span>
+          <span class="badge badge-green">NW-001 · Mahikeng</span>
+          <div class="picker-verified" role="status" aria-label="Verified earnings badge">✓ R4,820 verified / month · 24-day active streak</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:40px" role="list" aria-label="Picker impact stats">
+      <div class="hero-stat" role="listitem" style="border-radius:var(--r)"><div class="stat-num green" style="font-size:28px">R1,850</div><div class="stat-label">avg monthly uplift vs informal</div></div>
+      <div class="hero-stat" role="listitem" style="border-radius:var(--r)"><div class="stat-num green" style="font-size:28px">1,240</div><div class="stat-label">pickers pre-registered</div></div>
+      <div class="hero-stat" role="listitem" style="border-radius:var(--r)"><div class="stat-num green" style="font-size:28px">87%</div><div class="stat-label">active days rate</div></div>
+      <div class="hero-stat" role="listitem" style="border-radius:var(--r)"><div class="stat-num green" style="font-size:28px">&lt;5s</div><div class="stat-label">drop-off to payment</div></div>
+    </div>
+
+    <div class="partner-strip fade-up" role="region" aria-label="Institutional partners">
+      <span class="partner-label">Institutional partners</span>
+      <div class="partner-item">Mahikeng LM</div>
+      <div class="partner-item">TIA</div>
+      <div class="partner-item">IDC</div>
+      <div class="partner-item">DBSA</div>
+      <div class="partner-item">PETCO</div>
+      <div class="partner-item">POLYCO</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section class="team-section section" id="team" aria-labelledby="team-heading">
+  <div class="container">
+    <div class="system-header fade-up">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">The Builders</div>
+      <h2 id="team-heading" class="section-title">Built by people who <span class="italic">know the problem</span><br>from the inside.</h2>
+    </div>
+    <div class="team-grid fade-up">
+      <div class="team-card">
+        <div class="team-avatar" aria-hidden="true">UE</div>
+        <div class="team-name">URUA EIN SOPH</div>
+        <div class="team-role">Founder & CEO</div>
+        <p class="team-bio">Born in Mahikeng. Built URUA from direct experience of the gap between informal waste recovery and formal economic systems. Leading strategy, partnerships, and the pilot rollout.</p>
+        <div style="margin-top:14px"><span class="badge badge-green">North West · SA</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" aria-hidden="true">CTO</div>
+        <div class="team-name">CTO Office</div>
+        <div class="team-role">Technical Architecture</div>
+        <p class="team-bio">Full-stack blockchain infrastructure: Celo + Base L2 smart contracts, Fastify API gateway, Kafka event bus, Chainlink CCIP bridge, and the three satellite platforms.</p>
+        <div style="margin-top:14px"><span class="badge badge-blue">TRL 5–6 · 3 Platforms Live</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" aria-hidden="true">LG</div>
+        <div class="team-name">Legal & Compliance</div>
+        <div class="team-role">Regulatory Strategy</div>
+        <p class="team-bio">FSCA CASP application, Banks Act Section 11 opinion, POPIA architecture, and the three-entity corporate structure separating operational, token, and technology functions.</p>
+        <div style="margin-top:14px"><span class="badge badge-gold">ENSafrica · Bowmans</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SA MAP ── -->
+<section class="section" id="map" style="background:var(--off-black)" aria-labelledby="map-heading">
+  <div class="container">
+    <div class="system-header fade-up">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">National Expansion</div>
+      <h2 id="map-heading" class="section-title">From <span class="italic">one node</span> to<br>a national settlement grid.</h2>
+    </div>
+    <div class="map-container fade-up" role="region" aria-label="Interactive South Africa expansion map">
+      <div class="map-svg-container">
+        <svg viewBox="0 0 560 440" width="100%" role="img" aria-label="Map of South Africa showing URUA node locations. Mahikeng is live in green, Gauteng nodes are planned in amber, other cities are future expansions.">
+          <rect width="560" height="440" fill="#131920" rx="8"/>
+          <path d="M 120,60 L 200,50 L 280,60 L 350,55 L 430,80 L 480,130 L 490,200 L 470,290 L 420,360 L 350,400 L 270,420 L 190,400 L 130,360 L 80,290 L 60,200 L 70,130 Z" fill="none" stroke="rgba(139,156,176,.25)" stroke-width="1.5" stroke-dasharray="6 3"/>
+          <!-- Province areas -->
+          <ellipse cx="190" cy="190" rx="90" ry="70" fill="rgba(0,201,122,.04)" stroke="rgba(0,201,122,.1)" stroke-width="1"/>
+          <ellipse cx="330" cy="200" rx="80" ry="60" fill="rgba(200,168,75,.03)" stroke="rgba(200,168,75,.08)" stroke-width="1"/>
+          <!-- Province labels -->
+          <text x="190" y="178" text-anchor="middle" fill="rgba(139,156,176,.4)" font-size="9" font-family="DM Mono">NORTH WEST</text>
+          <text x="330" y="190" text-anchor="middle" fill="rgba(139,156,176,.4)" font-size="9" font-family="DM Mono">GAUTENG</text>
+          <text x="420" y="330" text-anchor="middle" fill="rgba(139,156,176,.4)" font-size="9" font-family="DM Mono">KZN</text>
+          <text x="130" y="370" text-anchor="middle" fill="rgba(139,156,176,.4)" font-size="9" font-family="DM Mono">WESTERN CAPE</text>
+          <text x="420" y="140" text-anchor="middle" fill="rgba(139,156,176,.4)" font-size="9" font-family="DM Mono">LIMPOPO</text>
+          <!-- Rivers / features -->
+          <path d="M 180,55 Q 200,150 220,200 Q 240,240 260,350 Q 270,390 290,420" fill="none" stroke="rgba(59,130,246,.15)" stroke-width="1.5"/>
+
+          <!-- NODE: Mahikeng (LIVE) -->
+          <circle cx="190" cy="200" r="20" fill="rgba(0,201,122,.12)" stroke="rgba(0,201,122,.3)" stroke-width="1">
+            <animate attributeName="r" values="14;22;14" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="190" cy="200" r="8" fill="#00C97A" stroke="#0D1117" stroke-width="2" class="map-node" data-name="NW-001 · Mahikeng" data-status="🟢 Live" data-pickers="102 pickers" data-tonnes="620t/month" data-cta="Active pilot node" style="cursor:pointer" tabindex="0" role="button" aria-label="Mahikeng node - live"/>
+          <text x="190" y="225" text-anchor="middle" fill="#00C97A" font-size="9" font-family="DM Mono" font-weight="700" pointer-events="none">NW-001</text>
+
+          <!-- NODE: Soweto (pipeline) -->
+          <circle cx="330" cy="210" r="7" fill="rgba(200,168,75,.3)" stroke="#C8A84B" stroke-width="2" class="map-node" data-name="GP-002 · Soweto" data-status="🟡 Pipeline" data-pickers="89 pickers pre-reg" data-tonnes="Est. 480t/month" data-cta="Franchise opportunity" style="cursor:pointer" tabindex="0" role="button" aria-label="Soweto node - pipeline"/>
+          <text x="330" y="232" text-anchor="middle" fill="#C8A84B" font-size="9" font-family="DM Mono" pointer-events="none">GP-002</text>
+
+          <!-- NODE: Tshwane (pipeline) -->
+          <circle cx="340" cy="178" r="7" fill="rgba(200,168,75,.3)" stroke="#C8A84B" stroke-width="2" class="map-node" data-name="GP-003 · Tshwane" data-status="🟡 Pipeline" data-pickers="56 pickers pre-reg" data-tonnes="Est. 380t/month" data-cta="Franchise opportunity" style="cursor:pointer" tabindex="0" role="button" aria-label="Tshwane node - pipeline"/>
+          <text x="340" y="168" text-anchor="middle" fill="#C8A84B" font-size="9" font-family="DM Mono" pointer-events="none">GP-003</text>
+
+          <!-- NODE: Durban (future) -->
+          <circle cx="420" cy="330" r="6" fill="rgba(139,156,176,.15)" stroke="rgba(139,156,176,.4)" stroke-width="1.5" stroke-dasharray="3 2" class="map-node" data-name="KZN-004 · eThekwini" data-status="⚪ Future · Year 3" data-pickers="Pre-registration open" data-tonnes="Est. 500t/month" data-cta="Express franchise interest" style="cursor:pointer" tabindex="0" role="button" aria-label="eThekwini node - future"/>
+          <text x="420" y="348" text-anchor="middle" fill="rgba(139,156,176,.5)" font-size="9" font-family="DM Mono" pointer-events="none">KZN-004</text>
+
+          <!-- NODE: Cape Town (future) -->
+          <circle cx="130" cy="370" r="6" fill="rgba(139,156,176,.15)" stroke="rgba(139,156,176,.4)" stroke-width="1.5" stroke-dasharray="3 2" class="map-node" data-name="WC-005 · Cape Town" data-status="⚪ Future · Year 3" data-pickers="Pre-registration open" data-tonnes="Est. 450t/month" data-cta="Express franchise interest" style="cursor:pointer" tabindex="0" role="button" aria-label="Cape Town node - future"/>
+          <text x="130" y="390" text-anchor="middle" fill="rgba(139,156,176,.5)" font-size="9" font-family="DM Mono" pointer-events="none">WC-005</text>
+        </svg>
+        <div class="node-popup" id="node-popup" role="tooltip" aria-live="polite">
+          <div class="popup-name" id="popup-name"></div>
+          <div class="popup-stats" id="popup-stats"></div>
+          <div class="popup-cta" id="popup-cta"></div>
+        </div>
+      </div>
+      <div class="map-legend" role="list" aria-label="Map legend">
+        <div class="legend-item" role="listitem"><div class="legend-dot" style="background:#00C97A" aria-hidden="true"></div>Live node</div>
+        <div class="legend-item" role="listitem"><div class="legend-dot" style="background:#C8A84B" aria-hidden="true"></div>Pipeline (2025)</div>
+        <div class="legend-item" role="listitem"><div class="legend-dot" style="background:rgba(139,156,176,.5);border:1px dashed rgba(139,156,176,.5)" aria-hidden="true"></div>Future (Year 3+)</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <a href="#investor" class="btn btn-outline btn-lg">Franchise a location near you →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── INVESTOR ── -->
+<section class="investor-section section" id="investor" aria-labelledby="investor-heading">
+  <div class="container">
+    <div class="investor-grid">
+      <div class="fade-up">
+        <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px">Investor Brief</div>
+        <h2 id="investor-heading" class="section-title" style="margin-bottom:16px">Built for scale.<br><span class="italic">Positioned for dominance.</span></h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px" role="list" aria-label="Market opportunity stats">
+          <div class="econ-card" role="listitem"><div class="econ-title">Total addressable market</div><div class="econ-val" style="font-size:24px">R18B</div><div class="econ-sub">Waste recovery SA alone</div></div>
+          <div class="econ-card" role="listitem"><div class="econ-title">Recycling rate gap</div><div class="econ-val" style="font-size:24px;color:var(--gold)">90%</div><div class="econ-sub">Untapped — 10% current rate</div></div>
+          <div class="econ-card" role="listitem"><div class="econ-title">Competitors with this stack</div><div class="econ-val" style="font-size:24px">0</div><div class="econ-sub">Physical + blockchain + data</div></div>
+          <div class="econ-card" role="listitem"><div class="econ-title">Year 5 revenue (35 nodes)</div><div class="econ-val" style="font-size:24px">R255M</div><div class="econ-sub">Excluding franchise + carbon</div></div>
+        </div>
+        <ul class="moat-list" role="list" aria-label="Competitive moats">
+          <li class="moat-item" role="listitem"><span class="moat-icon" aria-hidden="true">⬡</span><div class="moat-text"><h5>First-mover blockchain-verified waste recovery</h5><p>No competitor combines physical infrastructure with oracle-validated blockchain settlement.</p></div></li>
+          <li class="moat-item" role="listitem"><span class="moat-icon" aria-hidden="true">🏛️</span><div class="moat-text"><h5>Municipal SLA recurring revenue</h5><p>Signed before technology is needed. Revenue from day one of operations.</p></div></li>
+          <li class="moat-item" role="listitem"><span class="moat-icon" aria-hidden="true">👥</span><div class="moat-text"><h5>Picker network lock-in</h5><p>1,240 pickers with financial history, digital identity, and earnings on URUA. No economic incentive to switch.</p></div></li>
+          <li class="moat-item" role="listitem"><span class="moat-icon" aria-hidden="true">📋</span><div class="moat-text"><h5>EPR compliance — mandated by law</h5><p>EPR regulation is not optional. URUA is the only verified chain-of-custody platform.</p></div></li>
+        </ul>
+        <div class="compliance-desc" style="background:var(--gold-dim);border:1px solid rgba(200,168,75,.25);border-radius:var(--r);padding:14px;font-size:13px">
+          <strong style="color:var(--gold)">The constraint:</strong> URUA's velocity is limited by node deployment speed, not demand. We have signed pipeline from 4 municipalities and 2 EPR bodies. Capital needed for nodes 4–35.
+        </div>
+      </div>
+
+      <div class="fade-up stagger-2">
+        <div class="investor-form">
+          <div class="form-title display">Request investor pack</div>
+          <p class="form-sub">Get our full investor deck, Mahikeng node P&L, ICBRC tokenomics, and 5-year projections. Every submission is personally reviewed.</p>
+          <form id="investor-form" onsubmit="submitInvestorForm(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inv-name">Full name *</label>
+                <input type="text" id="inv-name" required placeholder="Your full name" autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="inv-email">Email *</label>
+                <input type="email" id="inv-email" required placeholder="you@company.com" autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inv-org">Organisation</label>
+              <input type="text" id="inv-org" placeholder="Fund or company name">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inv-type">Investor type</label>
+                <select id="inv-type">
+                  <option value="">Select...</option>
+                  <option>Venture capital</option>
+                  <option>Development finance (DFI)</option>
+                  <option>Family office</option>
+                  <option>Impact investor</option>
+                  <option>Angel investor</option>
+                  <option>Corporate / ESG</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inv-range">Mandate size</label>
+                <select id="inv-range">
+                  <option value="">Select...</option>
+                  <option>Under R1M</option>
+                  <option>R1M – R5M</option>
+                  <option>R5M – R20M</option>
+                  <option>R20M – R50M</option>
+                  <option>R50M+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inv-msg">What interests you most about URUA?</label>
+              <input type="text" id="inv-msg" placeholder="EPR compliance, node economics, ICBRC token, carbon credits...">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px 24px;font-size:15px">Request investor pack <span class="arrow">→</span></button>
+          </form>
+          <div class="form-success" id="form-success" role="status" aria-live="polite">
+            ✓ Submitted. We'll send your pack within 24 hours. Check your inbox.
+          </div>
+          <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:12px;font-family:var(--mono)">All submissions are qualified and reviewed by the CEO directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWS ── -->
+<section class="news-section section" id="news" aria-labelledby="news-heading">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="eyebrow" style="font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px">News & Updates</div>
+        <h2 id="news-heading" class="section-title" style="font-size:clamp(28px,3vw,40px)">Latest from<br><span class="italic">the network.</span></h2>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm">All updates →</a>
+    </div>
+    <div class="news-grid fade-up" role="list" aria-label="Recent news articles">
+      <article class="news-card" role="listitem">
+        <div class="news-img" aria-hidden="true">📜</div>
+        <div class="news-content">
+          <div class="news-date">April 2026 · Partnerships</div>
+          <h3 class="news-title">Mahikeng Local Municipality MOU signed for 2026 pilot programme</h3>
+          <p class="news-excerpt">URUA formalises its first anchor municipal contract — a multi-year diversion service agreement covering Ward 12, Ward 14, and Ward 19 in the Mahikeng Local Municipality.</p>
+          <div class="news-read" aria-label="Read article about Mahikeng MOU">Read update <span aria-hidden="true">→</span></div>
+        </div>
+      </article>
+      <article class="news-card" role="listitem">
+        <div class="news-img" aria-hidden="true">⬡</div>
+        <div class="news-content">
+          <div class="news-date">March 2026 · Technology</div>
+          <h3 class="news-title">ICBRC testnet deployed on Celo Alfajores — 30-day simulation complete</h3>
+          <p class="news-excerpt">The MaterialRecoveryOracle.sol and RewardDistributor.sol contracts have completed their 30-day stress-test simulation on Celo Alfajores with 1,200+ synthetic recovery events.</p>
+          <div class="news-read" aria-label="Read article about ICBRC testnet">Read update <span aria-hidden="true">→</span></div>
+        </div>
+      </article>
+      <article class="news-card" role="listitem">
+        <div class="news-img" aria-hidden="true">♻️</div>
+        <div class="news-content">
+          <div class="news-date">February 2026 · Community</div>
+          <h3 class="news-title">1,240 waste pickers pre-registered ahead of Mahikeng pilot launch</h3>
+          <p class="news-excerpt">Pre-registration exceeds target. 8 buy-back centres signed, onboarding infrastructure in place, and custodial wallet creation pipeline ready for pilot go-live in Q2 2026.</p>
+          <div class="news-read" aria-label="Read article about picker pre-registration">Read update <span aria-hidden="true">→</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLOSING CTA ── -->
+<section class="closing-section section" aria-labelledby="closing-heading">
+  <div class="container">
+    <div class="closing-inner fade-up">
+      <h2 id="closing-heading">You are looking at the only waste recovery network that cannot be rebuilt without rebuilding blockchain settlement, municipal data integration, and <span class="italic">community trust</span> simultaneously.</h2>
+      <p class="closing-sub">That is the moat. The window is open — and it will not stay open forever.</p>
+      <div class="closing-ctas">
+        <a href="#investor" class="btn btn-primary btn-lg">Partner with URUA <span class="arrow">→</span></a>
+        <a href="#operations" class="btn btn-gold btn-lg">Franchise a node</a>
+        <a href="#picker" class="btn btn-outline btn-lg">Register as picker</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">URUA<span>.</span></div>
+        <p class="footer-desc">The settlement layer for South Africa's circular economy. Formalising the informal waste sector through verified material recovery, ICBRC blockchain settlement, and municipal data intelligence.</p>
+        <div class="footer-social" role="list" aria-label="Social media links">
+          <a href="https://linkedin.com/company/urua-exposure" class="social-btn" aria-label="URUA on LinkedIn" role="listitem">in</a>
+          <a href="https://twitter.com/uruaexposure" class="social-btn" aria-label="URUA on X/Twitter" role="listitem">𝕏</a>
+          <a href="https://github.com/urua-exposure" class="social-btn" aria-label="URUA on GitHub" role="listitem">⌥</a>
+        </div>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul class="footer-links">
+          <li><a href="#system">The System</a></li>
+          <li><a href="#operations">Node Operations</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#map">Expansion Map</a></li>
+          <li><a href="#news">News & Updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stakeholders</h4>
+        <ul class="footer-links">
+          <li><span onclick="navTo('#picker')">Waste Pickers</span></li>
+          <li><span onclick="navTo('#compliance')">Municipalities</span></li>
+          <li><span onclick="navTo('#investor')">Investors</span></li>
+          <li><span onclick="navTo('#operations')">Franchise Operators</span></li>
+          <li><span onclick="navTo('#compliance')">EPR Bodies</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="icon" aria-hidden="true">📍</span><span>Mahikeng, North West Province, South Africa</span></div>
+        <div class="footer-contact-item"><span class="icon" aria-hidden="true">✉️</span><a href="mailto:hello@urua.co.za">hello@urua.co.za</a></div>
+        <div class="footer-contact-item"><span class="icon" aria-hidden="true">💬</span><a href="https://wa.me/27000000000?text=Hi%20URUA%2C%20I%27m%20interested%20in%20partnering." target="_blank" rel="noopener">WhatsApp enquiry</a></div>
+        <h4 style="margin-top:20px">Newsletter</h4>
+        <div class="footer-newsletter" role="form" aria-label="Newsletter signup">
+          <label for="footer-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Email address</label>
+          <input type="email" id="footer-email" placeholder="your@email.com" aria-label="Email address for newsletter">
+          <button type="button" onclick="subscribeNewsletter()" aria-label="Subscribe to newsletter">→</button>
+        </div>
+        <p style="font-size:10px;color:var(--text3);margin-top:6px;font-family:var(--mono)">Monthly network updates. No spam.</p>
+      </div>
+    </div>
+    <div class="fsca-notice" role="note" aria-label="FSCA regulatory notice">
+      REGULATORY NOTICE: URUA Exposure Management (Pty) Ltd is a circular economy infrastructure company. The ICBRC token is a utility token pending FSCA CASP classification. It does not constitute a security, investment product, or offer of financial services under the Financial Sector Regulation Act. All performance figures are based on the Mahikeng pilot node actuals. Past operational performance does not guarantee future results. POPIA: data processed in accordance with our Privacy Policy.
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Arua Exposure Management (Pty) Ltd · Reg. No. pending · All rights reserved</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">POPIA Notice</a>
+        <a href="#">FSCA Disclosure</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/27000000000?text=Hi%20URUA%2C%20I%27m%20interested%20in%20learning%20more." class="wa-btn" target="_blank" rel="noopener" aria-label="Chat with URUA on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- STICKY CTA BAR -->
+<div class="sticky-bar" id="sticky-bar" role="complementary" aria-label="Quick action bar">
+  <div class="sticky-bar-text"><strong>URUA</strong> — Live at NW-001 Mahikeng · 102 pickers · 620t/month</div>
+  <div class="sticky-bar-actions">
+    <a href="#picker" class="btn btn-primary btn-sm">Register as picker</a>
+    <a href="#investor" class="btn btn-outline btn-sm">Investor pack</a>
+  </div>
+</div>
+
+<script>
+// ── NAVBAR ──
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  const bar=document.getElementById('sticky-bar');
+  if(window.scrollY>80){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')}
+  if(window.scrollY>400){bar.classList.add('show')}else{bar.classList.remove('show')}
+});
+
+// ── MOBILE NAV ──
+const hamburger=document.getElementById('hamburger');
+const mobileNav=document.getElementById('mobile-nav');
+hamburger.addEventListener('click',()=>{
+  const open=hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open',open);
+  hamburger.setAttribute('aria-expanded',open);
+  document.body.style.overflow=open?'hidden':'';
+});
+function closeMobileNav(){
+  hamburger.classList.remove('open');
+  mobileNav.classList.remove('open');
+  hamburger.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}
+function navTo(hash){closeMobileNav();setTimeout(()=>{const el=document.querySelector(hash);if(el)el.scrollIntoView({behavior:'smooth'})},100)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileNav()});
+
+// ── SCROLL ANIMATIONS ──
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// ── COUNTER ANIMATIONS ──
+function animateCounter(id,target,duration,prefix,suffix){
+  const el=document.getElementById(id);if(!el)return;
+  const start=Date.now();
+  const tick=()=>{
+    const elapsed=Date.now()-start;
+    const progress=Math.min(elapsed/duration,1);
+    const ease=1-Math.pow(1-progress,3);
+    const val=Math.floor(ease*target);
+    el.textContent=(prefix||'')+val.toLocaleString()+(suffix||'');
+    if(progress<1)requestAnimationFrame(tick);
+  };
+  tick();
+}
+const statsObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCounter('counter-tonnes',18420,1800,'','');
+      animateCounter('counter-income',6200000,2000,'','');
+      animateCounter('counter-co2',9850,1600,'','');
+      animateCounter('counter-pickers',247,1200,'','');
+      statsObserver.disconnect();
+    }
+  });
+},{threshold:.3});
+const statsEl=document.querySelector('.hero-stats');
+if(statsEl)statsObserver.observe(statsEl);
+
+// ── LANDFILL COUNTER ──
+const ratePerSec=122000000/(365*24*3600);
+const startTime=Date.now();
+setInterval(()=>{
+  const elapsed=(Date.now()-startTime)/1000;
+  const val=(elapsed*ratePerSec).toFixed(2);
+  const el=document.getElementById('landfill-counter');
+  if(el)el.textContent=parseFloat(val).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';
+},100);
+
+// ── TOKEN WIDGET ──
+let tokenBase=2840120,emissionBase=2340;
+setInterval(()=>{
+  tokenBase+=Math.floor(Math.random()*5);
+  emissionBase=Math.max(1800,Math.min(2600,emissionBase+Math.floor(Math.random()*20-10)));
+  const s=document.getElementById('token-supply');
+  const t=document.getElementById('token-today');
+  if(s)s.textContent=(tokenBase/1000000).toFixed(3)+'M ICBRC';
+  if(t)t.textContent=emissionBase.toLocaleString()+' ICBRC';
+},8000);
+
+// ── SIMULATION ──
+const CO2={PET:2500,ALUMINIUM:9000,CARDBOARD:900,GLASS:300,HDPE:1800,EWASTE:4000};
+function updatePreview(){
+  // just update the button label
+}
+function simulateEvent(){
+  const mat=document.getElementById('sim-material');
+  const wt=parseFloat(document.getElementById('sim-weight').value)||18;
+  const sel=mat.options[mat.selectedIndex];
+  const rate=parseFloat(sel.dataset.rate);
+  const price=parseFloat(sel.dataset.price);
+  const matName=sel.value;
+  const icbrc=(wt*rate).toFixed(1);
+  const zar=(wt*price).toFixed(0);
+  const co2=((wt*CO2[matName])/1000).toFixed(2);
+  const nodes=[
+    {id:'fn1',vid:'fv1',tid:'ft1',val:'+'+icbrc+' ICBRC',delay:0},
+    {id:'fn2',vid:'fv2',tid:'ft2',val:'R'+parseInt(zar).toLocaleString()+' sent',delay:600},
+    {id:'fn3',vid:'fv3',tid:'ft3',val:'Ward 12 +'+wt+'kg',delay:1200},
+    {id:'fn4',vid:'fv4',tid:'ft4',val:matName+' +'+wt+'kg',delay:1800},
+    {id:'fn5',vid:'fv5',tid:'ft5',val:co2+'kg CO₂ avoided',delay:2400},
+    {id:'fn6',vid:'fv6',tid:'ft6',val:'IPFS CID anchored',delay:3000},
+  ];
+  // Reset
+  nodes.forEach(n=>{
+    document.getElementById(n.id).classList.remove('active');
+    document.getElementById(n.vid).textContent='—';
+    document.getElementById(n.tid).textContent='';
+  });
+  const times=[3.2,3.8,4.1,4.5,5.0,5.3];
+  nodes.forEach((n,i)=>{
+    setTimeout(()=>{
+      const nodeEl=document.getElementById(n.id);
+      const valEl=document.getElementById(n.vid);
+      const timeEl=document.getElementById(n.tid);
+      nodeEl.classList.add('active');
+      valEl.textContent=n.val;
+      timeEl.textContent='+'+times[i]+'s';
+    },n.delay);
+  });
+  const btn=document.getElementById('sim-btn');
+  btn.textContent='⏳ Simulating...';
+  btn.disabled=true;
+  setTimeout(()=>{btn.textContent='▶ Simulate again';btn.disabled=false;},3600);
+}
+
+// ── PROJECTION CHART ──
+function buildProjectionChart(){
+  const container=document.getElementById('proj-chart');
+  if(!container)return;
+  const data=[
+    {yr:'Y1',nodes:'1 node',rev:7.3,profit:2.4},
+    {yr:'Y2',nodes:'3 nodes',rev:21.9,profit:7.2},
+    {yr:'Y3',nodes:'8 nodes',rev:58.4,profit:22},
+    {yr:'Y4',nodes:'18 nodes',rev:131,profit:49},
+    {yr:'Y5',nodes:'35 nodes',rev:255,profit:150},
+  ];
+  const max=255;
+  const h=160;
+  container.innerHTML=data.map(d=>`
+    <div class="proj-bar-group">
+      <div class="proj-bars-inner">
+        <div class="proj-bar" style="width:50%;height:${(d.rev/max*h)}px;background:rgba(0,201,122,.7)" data-tip="R${d.rev}M revenue"></div>
+        <div class="proj-bar" style="width:50%;height:${(d.profit/max*h)}px;background:rgba(200,168,75,.7)" data-tip="R${d.profit}M profit"></div>
+      </div>
+      <div class="proj-bar-label">${d.yr}<br><span style="color:var(--text3)">${d.nodes}</span></div>
+    </div>`).join('');
+}
+buildProjectionChart();
+
+// ── ZONE SCHEMATIC CLICK ──
+const zoneDetails={
+  intake:{title:'Zone A — Intake & Buy-Back',items:'Digital scale with device signature · Picker ID scan (QR + UIR) · Real-time pricing engine · Instant payout terminal (MTN MoMo / Capitec) · Daily productivity tracking'},
+  sorting:{title:'Zone B — Sorting & Processing',items:'6 material separation streams (PET · HDPE · Cardboard · Glass · Aluminium · E-Waste) · Contamination scanner · Quality grading (A / B / C) · Weight verification'},
+  baling:{title:'Zone C — Compaction & Storage',items:'Hydraulic baler for high-density transport · 8 structured storage bays · Fire suppression system · Loss prevention layout · Dispatch scheduling terminal'},
+  services:{title:'Zone D — Picker Services Hub',items:'KYC registration desk (SA ID + Smile Identity biometric) · Training area · Mobile money access · ICBRC wallet support · Financial inclusion access point · FICA Exemption 17 onboarding'},
+  admin:{title:'Zone E — Admin & Data Centre',items:'SCADA operational dashboard · Kafka event stream connection · AWS KMS key management · CCTV and security · Live municipal reporting portal · API gateway endpoint'},
+};
+document.querySelectorAll('.zone-rect').forEach(rect=>{
+  const activate=()=>{
+    const zone=rect.dataset.zone;
+    const detail=zoneDetails[zone];
+    if(!detail)return;
+    document.getElementById('zone-title').textContent=detail.title;
+    document.getElementById('zone-items').textContent=detail.items;
+    document.getElementById('zone-detail').classList.add('show');
+    document.querySelectorAll('.zone-rect').forEach(r=>r.setAttribute('stroke-width','1.5'));
+    rect.setAttribute('stroke-width','2.5');
+  };
+  rect.addEventListener('click',activate);
+  rect.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
+});
+
+// ── ROI CALCULATOR ──
+function calcROI(){
+  const invest=parseInt(document.getElementById('calc-invest').value);
+  const months=parseInt(document.getElementById('calc-months').value);
+  const monthlyProfit=356667;
+  const payback=invest/monthlyProfit;
+  const totalReturn=(monthlyProfit*months)-invest;
+  document.getElementById('calc-invest-val').textContent='R '+invest.toLocaleString();
+  document.getElementById('calc-months-val').textContent=months+' months';
+  document.getElementById('calc-profit').textContent='R '+monthlyProfit.toLocaleString();
+  document.getElementById('calc-payback').textContent=payback.toFixed(1)+' months';
+  document.getElementById('calc-return').textContent=(totalReturn>=0?'R ':'-R ')+Math.abs(totalReturn).toLocaleString();
+  document.getElementById('calc-return').style.color=totalReturn>=0?'var(--green)':'#EF4444';
+}
+calcROI();
+
+// Animate payback bar
+setTimeout(()=>{
+  const fill=document.getElementById('payback-fill');
+  if(fill)fill.style.width='42%';
+},600);
+
+// ── MAP NODE POPUPS ──
+document.querySelectorAll('.map-node').forEach(node=>{
+  const activate=e=>{
+    const popup=document.getElementById('node-popup');
+    document.getElementById('popup-name').textContent=node.dataset.name;
+    document.getElementById('popup-stats').innerHTML=`${node.dataset.status}<br>${node.dataset.pickers}<br>${node.dataset.tonnes}`;
+    document.getElementById('popup-cta').textContent='→ '+node.dataset.cta;
+    const rect=node.getBoundingClientRect();
+    const container=popup.closest('.map-container');
+    const cRect=container.getBoundingClientRect();
+    popup.style.left=(rect.left-cRect.left+18)+'px';
+    popup.style.top=(rect.top-cRect.top-10)+'px';
+    popup.classList.add('show');
+  };
+  node.addEventListener('mouseenter',activate);
+  node.addEventListener('focus',activate);
+  node.addEventListener('mouseleave',()=>document.getElementById('node-popup').classList.remove('show'));
+  node.addEventListener('blur',()=>document.getElementById('node-popup').classList.remove('show'));
+  node.addEventListener('keydown',e=>{if(e.key==='Enter')activate(e)});
+});
+
+// ── INVESTOR FORM ──
+function submitInvestorForm(e){
+  e.preventDefault();
+  const form=document.getElementById('investor-form');
+  const name=document.getElementById('inv-name').value.trim();
+  const email=document.getElementById('inv-email').value.trim();
+  if(!name||!email){alert('Please enter your name and email.');return;}
+  form.style.display='none';
+  document.getElementById('form-success').style.display='block';
+  console.log('Lead captured:',{name,email,org:document.getElementById('inv-org').value,type:document.getElementById('inv-type').value,range:document.getElementById('inv-range').value,msg:document.getElementById('inv-msg').value});
+}
+
+// ── NEWSLETTER ──
+function subscribeNewsletter(){
+  const email=document.getElementById('footer-email').value.trim();
+  if(!email){return;}
+  document.getElementById('footer-email').value='';
+  document.getElementById('footer-email').placeholder='✓ Subscribed! Thank you.';
+  setTimeout(()=>{document.getElementById('footer-email').placeholder='your@email.com';},3000);
+}
+
+// ── STAGGER REVEAL FOR HERO ──
+setTimeout(()=>{
+  document.querySelectorAll('.hero .fade-up').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('visible'),200+i*120);
+  });
+},100);
+</script>
+</body>
+</html>
